@@ -127,16 +127,16 @@ extern crate serde_core as serde;
 mod macros;
 
 mod any;
-mod de;
+pub mod de;
 mod error;
 mod features_check;
 mod map;
 mod sealed;
-mod ser;
+pub mod ser;
 
-pub use crate::de::{deserialize, Deserializer};
+pub use crate::de::{Deserializer, MapAccess, deserialize};
 pub use crate::error::{Error, Result};
-pub use crate::ser::{serialize, Serialize, Serializer};
+pub use crate::ser::{Serialize, SerializeMap, Serializer, serialize};
 
 // Not public API.
 #[doc(hidden)]

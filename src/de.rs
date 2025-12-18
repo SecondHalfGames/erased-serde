@@ -278,7 +278,7 @@ impl Out {
 
 // IMPL ERASED SERDE FOR SERDE /////////////////////////////////////////////////
 
-mod erase {
+pub mod erase {
     pub struct DeserializeSeed<D> {
         state: Option<D>,
     }
@@ -356,7 +356,7 @@ mod erase {
     }
 
     impl<D> MapAccess<D> {
-        pub(crate) fn new(map_access: D) -> Self {
+        pub fn new(map_access: D) -> Self {
             MapAccess { state: map_access }
         }
 

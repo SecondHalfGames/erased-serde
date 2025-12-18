@@ -249,7 +249,7 @@ where
 
 impl<T> sealed::serialize::Sealed for T where T: ?Sized + serde::Serialize {}
 
-mod erase {
+pub mod erase {
     use core::mem;
 
     pub enum Serializer<S>
@@ -273,12 +273,19 @@ mod erase {
     where
         S: serde::Serializer,
     {
-        pub(crate) fn new(serializer: S) -> Self {
+        pub fn new(serializer: S) -> Self {
             Serializer::Ready(serializer)
         }
 
-        pub(crate) fn take(&mut self) -> Self {
+        pub fn take(&mut self) -> Self {
             mem::replace(self, Serializer::Unusable)
+        }
+
+        pub fn complete(&mut self) -> S::Ok {
+            match self.take() {
+                Serializer::Complete(ok) => ok,
+                _ => unreachable!(),
+            }
         }
 
         pub(crate) fn take_serializer(&mut self) -> S {
